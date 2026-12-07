@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YATRA INDIA — Travel, Heritage &amp; Tourism Guide</title>
+  <meta name="description" content="Explore the soul of Incredible India: curated destinations from the Himalayas to Kerala backwaters, signature rail circuits, seasonal calendars, and an interactive itinerary planner." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Yatra India Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M18 6C20.5 11.5 23 14.5 28 18C23 21.5 20.5 24.5 18 30C15.5 24.5 13 21.5 8 18C13 14.5 15.5 11.5 18 6Z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>YATRA INDIA</strong>
+          <small>Incredible India Dispatch</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#circuits">Circuits</a>
+        <a href="#planner">Trip Planner</a>
+        <a href="#seasons">Seasons &amp; Food</a>
+        <a href="#handbook">Travel Tips</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost wishlist-btn" id="openWishlistBtn" aria-label="Open saved destinations">
+          <span>Saved Trip</span>
+          <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <a href="#planner" class="btn btn-primary">Plan Yatra</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#destinations">Destinations</a>
+      <a href="#circuits">Circuits</a>
+      <a href="#planner">Trip Planner</a>
+      <a href="#seasons">Seasons &amp; Food</a>
+      <a href="#handbook">Travel Tips</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction to Travel in India">
+      <div class="hero-media">
+        <img src="assets/hero-taj-sunrise.jpg" alt="Sunrise mist over the white marble domes of the Taj Mahal across the Yamuna River in Agra, India" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>28 States &bull; 8 Union Territories &bull; 43 UNESCO World Heritage Sites</span>
+        </div>
+        <h1>Journeys Through <em>Timeless India</em></h1>
+        <p class="hero-lead">
+          From sunrise marble in Agra and high-altitude lakes in Ladakh to spice-scented backwaters in Kerala and twilight lamps along the Ganges—discover a subcontinent of living heritage.
+        </p>
+
+        <div class="hero-search-bar" role="search">
+          <div class="search-field">
+            <label for="heroSearchInput" class="sr-only">Search Indian destinations</label>
+            <input type="text" id="heroSearchInput" placeholder="Search Jaipur, Kerala, Ladakh, temples, beaches..." />
+          </div>
+          <button type="button" class="btn btn-primary" id="heroSearchBtn">Explore Places</button>
+          <a href="#planner" class="btn btn-outline-light">Build Itinerary</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>Oct – Mar</strong>
+            <span>Peak Golden Season</span>
+          </div>
+          <div class="stat-item">
+            <strong>6 Regions</strong>
+            <span>Himalayas to Tropics</span>
+          </div>
+          <div class="stat-item">
+            <strong>1,000+</strong>
+            <span>Heritage &amp; Rail Trails</span>
+          </div>
+          <div class="stat-item">
+            <strong>Atithi Devo Bhava</strong>
+            <span>The Guest is Divine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations Gallery -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Curated Geography</p>
+            <h2>Iconic Destinations Across India</h2>
+          </div>
+          <p class="section-subtitle">
+            Filter by landscape or cultural mood, inspect detailed local guides, and save stops directly to your personal Yatra shortlist.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="tablist" aria-label="Filter destinations by category">
+            <button type="button" class="pill active" data-category="all">All Regions</button>
+            <button type="button" class="pill" data-category="heritage">Royal Heritage</button>
+            <button type="button" class="pill" data-category="himalayas">Himalayas &amp; Peaks</button>
+            <button type="button" class="pill" data-category="coast">Backwaters &amp; Ruins</button>
+            <button type="button" class="pill" data-category="spiritual">Sacred Rivers</button>
+          </div>
+
+          <div class="inline-search">
+            <label for="destFilterInput" class="sr-only">Filter destinations by keyword</label>
+            <input type="search" id="destFilterInput" placeholder="Filter by city, state, or vibe..." />
+          </div>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+        <p class="empty-state" id="emptyDestinations" hidden>No destinations matched your filter. Try clearing the search or selecting "All Regions".</p>
+      </div>
+    </section>
+
+    <!-- Signature Circuits -->
+    <section class="section section-tinted" id="circuits">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Proven Routes</p>
+            <h2>Signature Indian Travel Circuits</h2>
+          </div>
+          <p class="section-subtitle">
+            Well-paced multi-stop journeys designed around India's classic overnight rail corridors, mountain highways, and coastal waterways.
+          </p>
+        </div>
+
+        <div class="circuits-grid" id="circuitsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Itinerary Planner -->
+    <section class="section" id="planner">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Tailored Dispatch</p>
+            <h2>Interactive Yatra Itinerary Builder</h2>
+          </div>
+          <p class="section-subtitle">
+            Select your preferred region, pace, duration, and travel tier to generate a realistic day-by-day plan with estimated costs in INR and USD.
+          </p>
+        </div>
+
+        <div class="planner-layout">
+          <form class="planner-controls card" id="plannerForm">
+            <div class="form-group">
+              <label for="planCircuit">Choose Region / Circuit</label>
+              <select id="planCircuit" name="circuit">
+                <option value="golden-triangle">Golden Triangle (Delhi, Agra &amp; Jaipur)</option>
+                <option value="kerala-malabar">Kerala Backwaters &amp; Spice Hills</option>
+                <option value="ladakh-himalaya">Ladakh High-Altitude Adventure</option>
+                <option value="sacred-heritage">Varanasi, Khajuraho &amp; Central Heritage</option>
+                <option value="deccan-hampi">Hampi Ruins &amp; Goa Coastline</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="planDays">Duration: <strong id="planDaysValue">7 Days</strong></label>
+                <input type="range" id="planDays" min="4" max="12" value="7" />
+              </div>
+
+              <div class="form-group">
+                <label for="planMonth">Travel Month</label>
+                <select id="planMonth">
+                  <option value="Nov">November (Peak Cool &amp; Clear)</option>
+                  <option value="Jan">January (Winter Crisp)</option>
+                  <option value="Mar">March (Holi &amp; Spring)</option>
+                  <option value="Jul">July (Monsoon &amp; Ladakh Peak)</option>
+                  <option value="Sep">September (Post-Monsoon Green)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label-text">Travel Style &amp; Comfort</span>
+              <div class="style-selector" id="styleSelector">
+                <button type="button" class="style-chip" data-style="backpacker">
+                  <strong>Explorer</strong>
+                  <span>Hostels, sleeper trains &amp; street eats</span>
+                </button>
+                <button type="button" class="style-chip active" data-style="boutique">
+                  <strong>Boutique</strong>
+                  <span>Haveli stays, AC rail &amp; guided walks</span>
+                </button>
+                <button type="button" class="style-chip" data-style="luxury">
+                  <strong>Maharaja</strong>
+                  <span>Palace hotels, private chauffeur &amp; fine dining</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="label-text">Pace</span>
+              <div class="radio-row">
+                <label class="radio-pill">
+                  <input type="radio" name="pace" value="relaxed" />
+                  <span>Relaxed</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="pace" value="balanced" checked />
+                  <span>Balanced</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="pace" value="immersive" />
+                  <span>Deep Dive</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="planner-actions">
+              <button type="submit" class="btn btn-primary btn-full">Generate My Itinerary</button>
+              <button type="button" class="btn btn-ghost btn-full" id="printPlanBtn">Print / Save PDF</button>
+            </div>
+          </form>
+
+          <div class="planner-output card" id="plannerOutput" aria-live="polite">
+            <!-- Dynamically generated itinerary -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasons & Culinary Tapestry -->
+    <section class="section section-dark" id="seasons">
+      <div class="container">
+        <div class="section-header light">
+          <div>
+            <p class="eyebrow">When to Go &amp; What to Taste</p>
+            <h2>Seasons, Festivals &amp; Regional Flavours</h2>
+          </div>
+          <p class="section-subtitle">
+            India transforms dramatically across its three main seasons—time your visit for alpine passes, monsoon waterfalls, or lantern-lit winter festivals.
+          </p>
+        </div>
+
+        <div class="seasons-tabs" role="tablist" aria-label="India travel seasons">
+          <button type="button" class="season-tab active" data-season="winter">Winter (Oct – Mar)</button>
+          <button type="button" class="season-tab" data-season="summer">Himalayan Summer (Apr – Jun)</button>
+          <button type="button" class="season-tab" data-season="monsoon">Monsoon Magic (Jul – Sep)</button>
+        </div>
+
+        <div class="season-panel" id="seasonPanel">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="cuisine-header">
+          <h3>Four Corners of Indian Cuisine</h3>
+        </div>
+        <div class="cuisine-grid">
+          <article class="cuisine-card">
+            <span class="cuisine-tag">North &amp; Awadh</span>
+            <h4>Tandoor, Kebabs &amp; Saffron</h4>
+            <p>Slow-simmered dal makhani, flaky parathas in Old Delhi's Paranthe Wali Gali, and cardamom-scented Lucknowi biryani.</p>
+          </article>
+          <article class="cuisine-card">
+            <span class="cuisine-tag">Kerala &amp; Coast</span>
+            <h4>Coconut, Black Pepper &amp; Curry Leaf</h4>
+            <p>Feast on a 24-dish banana-leaf Sadya, lacy appams with coconut stew, and freshly grilled Malabar pearl-spot fish.</p>
+          </article>
+          <article class="cuisine-card">
+            <span class="cuisine-tag">Rajasthan &amp; West</span>
+            <h4>Desert Thalis &amp; Royal Sweets</h4>
+            <p>Crisp dal baati churma, fiery laal maas, and saffron-pistachio ghevar enjoyed inside sandstone courtyard havelis.</p>
+          </article>
+          <article class="cuisine-card">
+            <span class="cuisine-tag">Street Culture</span>
+            <h4>Masala Chai &amp; Regional Chaat</h4>
+            <p>Earthenware kulhad chai spiced with crushed ginger, crisp aloo tikki, and tangy tamarind pani puri at dusk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Traveller Handbook -->
+    <section class="section" id="handbook">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Field Notes</p>
+            <h2>Essential India Travel Handbook</h2>
+          </div>
+          <p class="section-subtitle">
+            Practical logistics to help you move effortlessly from metro cities to remote mountain valleys.
+          </p>
+        </div>
+
+        <div class="handbook-grid">
+          <article class="handbook-card">
+            <span class="hb-num">01</span>
+            <h3>e-Visa &amp; Regional Permits</h3>
+            <p>Most nationalities qualify for the 30-day, 1-year, or 5-year Indian e-Tourist Visa online. High-border zones like Pangong Tso, Nubra Valley, and Sikkim require an Inner Line Permit (ILP), easily arranged locally in Leh or Gangtok.</p>
+          </article>
+          <article class="handbook-card">
+            <span class="hb-num">02</span>
+            <h3>Trains, Flights &amp; Metro</h3>
+            <p>Book fast Vande Bharat and Shatabdi Express trains via IRCTC (Foreign Tourist Quota opens early). Metro networks smoothly serve Delhi, Mumbai, Jaipur, Bengaluru, and Kochi, while domestic flights connect distant regions in 2 hours.</p>
+          </article>
+          <article class="handbook-card">
+            <span class="hb-num">03</span>
+            <h3>UPI, Cash &amp; Tipping</h3>
+            <p>Digital payments via UPI are ubiquitous—international visitors from G20 nations can activate UPI One World wallets at major airports. Keep small ₹100–₹500 notes for bazaar crafts, auto-rickshaws, and temple shoe-keepers.</p>
+          </article>
+          <article class="handbook-card">
+            <span class="hb-num">04</span>
+            <h3>Etiquette &amp; Helplines</h3>
+            <p>Remove footwear before entering temples, mosques, and homes; cover shoulders and knees at sacred sites. Save <strong>112</strong> (National Emergency) and <strong>1363</strong> (Incredible India 24×7 Multilingual Tourist Helpline).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">YATRA INDIA</strong>
+        <p>Editorial travel guide celebrating India's living heritage, landscapes, and hospitality.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#destinations">Destinations</a>
+        <a href="#circuits">Circuits</a>
+        <a href="#planner">Itinerary Planner</a>
+        <a href="#handbook">Travel Tips</a>
+      </div>
+      <p class="footer-note">Crafted as a static local-first web experience &bull; Safe travels across Bharat.</p>
+    </div>
+  </footer>
+
+  <!-- Destination Detail Modal -->
+  <div class="modal-backdrop" id="destModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close destination guide">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist / Saved Trip Slide-Over Drawer -->
+  <aside class="drawer-backdrop" id="wishlistDrawer" hidden aria-label="Saved destinations drawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Your Shortlist</p>
+          <h3>Saved Yatra Stops</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeWishlistBtn" aria-label="Close saved destinations">&times;</button>
+      </div>
+      <div class="drawer-content" id="wishlistItems">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-ghost" id="clearWishlistBtn">Clear All</button>
+        <a href="#planner" class="btn btn-primary" id="jumpToPlannerBtn">Plan Route</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
